@@ -1,194 +1,449 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Muvio — Clean Movie Discovery</title>
-    <meta name="description" content="Track your favorite movies, manage your watched list, configure custom feeds, and hook up your own API keys. Built completely tracking Android performance.">
-    <link rel="stylesheet" href="css/style.css">
-    <style>
-        /* Safety Fallback: If JavaScript is disabled or slow, prevent permanent zero opacity blank pages */
-        .reveal { opacity: 1; transform: none; }
-        @media (prefers-reduced-motion: reduce) { .reveal { transition: none !important; } }
-    </style>
-</head>
-<body>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Muvio — Clean Movie Discovery</title>
+        <meta
+            name="description"
+            content="Track your favorite movies, manage your watched list, configure custom feeds, and hook up your own API keys. Built completely tracking Android performance."
+        />
+        <link rel="stylesheet" href="css/style.css" />
+        <link rel="icon" type="image/png" href="app_icon.png" />
+        <style>
+            /* Safety Fallback: If JavaScript is disabled or slow, prevent permanent zero opacity blank pages */
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .reveal {
+                    transition: none !important;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div id="scroll-progress"></div>
 
-    <div id="scroll-progress"></div>
-
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="#" class="brand-logo">
-                <img src="app_icon.png" alt="Muvio Logo" class="logo-image">
-            </a>
-            <div class="nav-links">
-            	<a href="#">Updates</a>
-                <a href="#features">Features</a>
-                <a href="#screenshots">Gallery</a>
-                <a href="#download" class="nav-cta">Download</a>
-            </div>
-        </div>
-    </nav>
-
-    <section class="hero-section">
-        <div class="hero-glow"></div>
-        <div class="hero-container">
-            <div class="hero-text reveal">
-                <span class="platform-badge">Android Only</span>
-                <h1 class="hero-title animate-pop">Designed for people who say:<br><span class="text-glow">"There's nothing to watch."</span></h1>
-                <p class="hero-subtitle">
-                    Congratulations. Your attention span didn’t leave the chat — it got taken hostage. Stop wasting it on endless scrolling and random clips. Open Muvio, pick a real movie, and give your brain something worth remembering.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#download" class="btn btn-primary pulse-hover">Grab the APK</a>
-                    <a href="https://codeberg.org/xcvaz/Muvio.git" target="_blank" rel="noopener" class="btn btn-secondary shift-hover">It's open source!</a>
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="#" class="brand-logo">
+                    <img
+                        src="app_icon.png"
+                        alt="Muvio Logo"
+                        class="logo-image"
+                    />
+                </a>
+                <div class="nav-links">
+                    <a href="#">Updates</a>
+                    <a href="#features">Features</a>
+                    <a href="#screenshots">Gallery</a>
+                    <a href="#download" class="nav-cta">Download</a>
                 </div>
             </div>
-            
-            <div class="hero-visual reveal delay-1">
-                <div class="phone-mockup float-animation">
-                    <div class="phone-glare"></div>
-                    <div class="phone-screen-content">
-                        <div class="app-header-stub"></div>
-                        <div class="app-card-stub main"></div>
-                        <div class="app-row-stub">
-                            <div></div><div></div><div></div>
+        </nav>
+
+        <section class="hero-section">
+            <div class="hero-glow"></div>
+            <div class="hero-container">
+                <div class="hero-text reveal">
+                    <span class="platform-badge">Android Only</span>
+                    <h1 class="hero-title animate-pop">
+                        Designed for people who say:<br /><span
+                            class="text-glow"
+                            >"There's nothing to watch."</span
+                        >
+                    </h1>
+                    <p class="hero-subtitle">
+                        Congratulations. Your attention span didn’t leave the
+                        chat — it got taken hostage. Stop wasting it on endless
+                        scrolling and random clips. Open Muvio, pick a real
+                        movie, and give your brain something worth remembering.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#download" class="btn btn-primary pulse-hover"
+                            >Grab the APK</a
+                        >
+                        <a
+                            href="https://codeberg.org/xcvaz/Muvio.git"
+                            target="_blank"
+                            rel="noopener"
+                            class="btn btn-secondary shift-hover"
+                            >It's open source!</a
+                        >
+                    </div>
+                </div>
+
+                <div class="hero-visual reveal delay-1">
+                    <div class="phone-mockup float-animation">
+                        <div class="phone-glare"></div>
+                        <div class="phone-screen-content">
+                            <div class="app-header-stub"></div>
+                            <div class="app-card-stub main"></div>
+                            <div class="app-row-stub">
+                                <div></div>
+                                <div></div>
+                                <div></div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="features" class="features-section">
-        <div class="section-container">
-            <div class="feature-grid">
-                <div class="feature-card reveal cascade-hover">
-                    <div class="card-glow-effect"></div>
-                    <h3>Fluid Navigation</h3>
-                    <p>Scroll up and down naturally to browse titles. No confusing sub-menus, just a direct, smooth feed built for quick scanning.</p>
-                </div>
-                <div class="feature-card reveal delay-1 cascade-hover">
-                    <div class="card-glow-effect"></div>
-                    <h3>Quick Interactions</h3>
-                    <p>Double tap any movie card to instantly add it to your personal favorites catalog. No extra taps required.</p>
-                </div>
-                <div class="feature-card reveal delay-2 cascade-hover">
-                    <div class="card-glow-effect"></div>
-                    <h3>Swipe to Log</h3>
-                    <p>Swipe a movie card to the left to mark it as watched. Clean up your current view and keep your watchlist accurate instantly.</p>
-                </div>
-                <div class="feature-card reveal cascade-hover">
-                    <div class="card-glow-effect"></div>
-                    <h3>Export & Backup</h3>
-                    <p>Move your entire local collection whenever you want. Transfer your watch history and configuration profile via raw backups.</p>
-                </div>
-                <div class="feature-card reveal delay-1 cascade-hover">
-                    <div class="card-glow-effect"></div>
-                    <h3>Tune Your Feed</h3>
-                    <p>Take complete control over your home layout filters. Fine-tune sort preferences to prioritize what matters to you.</p>
-                </div>
-                <div class="feature-card reveal delay-2 cascade-hover">
-                    <div class="card-glow-effect"></div>
-                    <h3>Bring Your Own API</h3>
-                    <p>Plug in your personal API credentials. Keep your metadata lookups self-hosted, independent, and secure.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="screenshots" class="carousel-section">
-        <div class="carousel-container reveal">
-            <h2 class="carousel-heading">App Interface</h2>
-            
-            <div class="marquee-wrapper">
-                <div class="marquee-track">
-		    <div class="screenshot-frame"><img src="assets/image1.jpg" alt="App Screen 1" onerror="this.parentNode.innerHTML='<span>Screen 1</span>'"></div>
-		    <div class="screenshot-frame"><img src="assets/image2.jpg" alt="App Screen 2" onerror="this.parentNode.innerHTML='<span>Screen 2</span>'"></div>
-		    <div class="screenshot-frame"><img src="assets/image3.jpg" alt="App Screen 3" onerror="this.parentNode.innerHTML='<span>Screen 3</span>'"></div>
-		    <div class="screenshot-frame"><img src="assets/image4.jpg" alt="App Screen 4" onerror="this.parentNode.innerHTML='<span>Screen 4</span>'"></div>
-		    <div class="screenshot-frame"><img src="assets/image5.jpg" alt="App Screen 5" onerror="this.parentNode.innerHTML='<span>Screen 5</span>'"></div>
-		    <div class="screenshot-frame"><img src="assets/image6.jpg" alt="App Screen 6" onerror="this.parentNode.innerHTML='<span>Screen 6</span>'"></div>
-		    <div class="screenshot-frame"><img src="assets/image7.jpg" alt="App Screen 7" onerror="this.parentNode.innerHTML='<span>Screen 7</span>'"></div>
-		    <div class="screenshot-frame"><img src="assets/image8.jpg" alt="App Screen 8" onerror="this.parentNode.innerHTML='<span>Screen 8</span>'"></div>
-		    
-		    <div class="screenshot-frame"><img src="assets/image1.jpg" alt="App Screen 1" onerror="this.parentNode.innerHTML='<span>Screen 1</span>'"></div>
-		    <div class="screenshot-frame"><img src="assets/image2.jpg" alt="App Screen 2" onerror="this.parentNode.innerHTML='<span>Screen 2</span>'"></div>
-		    <div class="screenshot-frame"><img src="assets/image3.jpg" alt="App Screen 3" onerror="this.parentNode.innerHTML='<span>Screen 3</span>'"></div>
-		    <div class="screenshot-frame"><img src="assets/image4.jpg" alt="App Screen 4" onerror="this.parentNode.innerHTML='<span>Screen 4</span>'"></div>
-		    <div class="screenshot-frame"><img src="assets/image5.jpg" alt="App Screen 5" onerror="this.parentNode.innerHTML='<span>Screen 5</span>'"></div>
-		    <div class="screenshot-frame"><img src="assets/image6.jpg" alt="App Screen 6" onerror="this.parentNode.innerHTML='<span>Screen 6</span>'"></div>
-		    <div class="screenshot-frame"><img src="assets/image7.jpg" alt="App Screen 7" onerror="this.parentNode.innerHTML='<span>Screen 7</span>'"></div>
-		    <div class="screenshot-frame"><img src="assets/image8.jpg" alt="App Screen 8" onerror="this.parentNode.innerHTML='<span>Screen 8</span>'"></div>
-		</div>
-            </div>
-        </div>
-    </section>
-
-    <section id="download" class="download-section motion-bg-trigger">
-        <div class="section-container">
-            <div class="download-title reveal">
-                <h2>Get the App</h2>
-                <p>Both packages provide the exact same core features and app logic. Pick the rendering style that fits your device configuration.</p>
-            </div>
-            
-            <div class="download-grid">
-                <div class="variant-card reveal kinetic-rise">
-                    <div class="variant-info">
-                        <span class="variant-badge high dynamic-glow">Recommended</span>
-                        <h3>Heavy Animations</h3>
-                        <p class="specs-tag">APK Variant • For high refresh rate screens</p>
-                        <p class="variant-detail">Includes complex transitional effects, dynamic background blurs, interactive canvas scaling, and fully physics-backed interface movements.</p>
+        <section id="features" class="features-section">
+            <div class="section-container">
+                <div class="feature-grid">
+                    <div class="feature-card reveal cascade-hover">
+                        <div class="card-glow-effect"></div>
+                        <h3>Fluid Navigation</h3>
+                        <p>
+                            Scroll up and down naturally to browse titles. No
+                            confusing sub-menus, just a direct, smooth feed
+                            built for quick scanning.
+                        </p>
                     </div>
-                    <a href="downloads/muvio-heavy-animations.apk" class="btn btn-primary download-click bounce-target" data-variant="heavy_animations">
-                        Download Heavy APK
-                    </a>
-                </div>
-
-                <div class="variant-card reveal delay-1 kinetic-rise">
-                    <div class="variant-info">
-                        <span class="variant-badge low">Battery Saver</span>
-                        <h3>Light Animations</h3>
-                        <p class="specs-tag">APK Variant • For Slow devices</p>
-                        <p class="variant-detail">Replaces custom canvas calculations with straightforward, linear transitions. Strips down physics engines to keep system battery overhead minimal.</p>
+                    <div class="feature-card reveal delay-1 cascade-hover">
+                        <div class="card-glow-effect"></div>
+                        <h3>Quick Interactions</h3>
+                        <p>
+                            Double tap any movie card to instantly add it to
+                            your personal favorites catalog. No extra taps
+                            required.
+                        </p>
                     </div>
-                    <a href="downloads/muvio-light-animations.apk" class="btn btn-secondary download-click border-pulse-target" data-variant="light_animations">
-                        Download Light APK
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer class="app-footer">
-        <div class="footer-container">
-            <div class="footer-main-grid">
-                <div class="footer-about reveal">
-                    <h3>MUVIO</h3>
-                   <p>An ad-free movie discovery and watchlist app focused on simplicity, privacy, and a distraction-free viewing experience.</p>
-                </div>
-                <div class="footer-links reveal delay-1">
-                    <div class="link-column">
-                        <h4>Project Space</h4>
-                        <a href="https://codeberg.org/xcvaz/Muvio.git" target="_blank" rel="noopener" class="footer-item element-slide-hover">Source Code <span class="arrow-ico">↗</span></a>
+                    <div class="feature-card reveal delay-2 cascade-hover">
+                        <div class="card-glow-effect"></div>
+                        <h3>Swipe to Log</h3>
+                        <p>
+                            Swipe a movie card to the left to mark it as
+                            watched. Clean up your current view and keep your
+                            watchlist accurate instantly.
+                        </p>
                     </div>
-                    <div class="link-column">
-                        <h4>Community</h4>
-                        <a href="https://mastodon.social/@echo_xc" target="_blank" rel="me noopener" class="footer-item element-slide-hover">Mastodon Profile <span class="arrow-ico">↗</span></a>
+                    <div class="feature-card reveal cascade-hover">
+                        <div class="card-glow-effect"></div>
+                        <h3>Export & Backup</h3>
+                        <p>
+                            Move your entire local collection whenever you want.
+                            Transfer your watch history and configuration
+                            profile via raw backups.
+                        </p>
                     </div>
-                    <div class="link-column">
-                        <h4>Support Development</h4>
-                        <a href="https://buymeacoffee.com/jesald" target="_blank" rel="noopener" class="footer-item support-highlight element-slide-hover">Buy Me a Coffee <span class="arrow-ico">↗</span></a>
+                    <div class="feature-card reveal delay-1 cascade-hover">
+                        <div class="card-glow-effect"></div>
+                        <h3>Tune Your Feed</h3>
+                        <p>
+                            Take complete control over your home layout filters.
+                            Fine-tune sort preferences to prioritize what
+                            matters to you.
+                        </p>
+                    </div>
+                    <div class="feature-card reveal delay-2 cascade-hover">
+                        <div class="card-glow-effect"></div>
+                        <h3>Bring Your Own API</h3>
+                        <p>
+                            Plug in your personal API credentials. Keep your
+                            metadata lookups self-hosted, independent, and
+                            secure.
+                        </p>
                     </div>
                 </div>
             </div>
-            <div class="footer-meta">
-                <p class="copyright-notice">&copy; 2026 Muvio. Free and Open Source Software.</p>
-                <p class="dev-notice">iOS Development is currently underway</p>
-            </div>
-        </div>
-    </footer>
+        </section>
 
-    <script src="js/main.js"></script>
-</body>
+        <section id="screenshots" class="carousel-section">
+            <div class="carousel-container reveal">
+                <h2 class="carousel-heading">App Interface</h2>
+
+                <div class="marquee-wrapper">
+                    <div class="marquee-track">
+                        <div class="screenshot-frame">
+                            <img
+                                src="assets/image1.jpg"
+                                alt="App Screen 1"
+                                onerror="
+                                    this.parentNode.innerHTML =
+                                        '<span>Screen 1</span>'
+                                "
+                            />
+                        </div>
+                        <div class="screenshot-frame">
+                            <img
+                                src="assets/image2.jpg"
+                                alt="App Screen 2"
+                                onerror="
+                                    this.parentNode.innerHTML =
+                                        '<span>Screen 2</span>'
+                                "
+                            />
+                        </div>
+                        <div class="screenshot-frame">
+                            <img
+                                src="assets/image3.jpg"
+                                alt="App Screen 3"
+                                onerror="
+                                    this.parentNode.innerHTML =
+                                        '<span>Screen 3</span>'
+                                "
+                            />
+                        </div>
+                        <div class="screenshot-frame">
+                            <img
+                                src="assets/image4.jpg"
+                                alt="App Screen 4"
+                                onerror="
+                                    this.parentNode.innerHTML =
+                                        '<span>Screen 4</span>'
+                                "
+                            />
+                        </div>
+                        <div class="screenshot-frame">
+                            <img
+                                src="assets/image5.jpg"
+                                alt="App Screen 5"
+                                onerror="
+                                    this.parentNode.innerHTML =
+                                        '<span>Screen 5</span>'
+                                "
+                            />
+                        </div>
+                        <div class="screenshot-frame">
+                            <img
+                                src="assets/image6.jpg"
+                                alt="App Screen 6"
+                                onerror="
+                                    this.parentNode.innerHTML =
+                                        '<span>Screen 6</span>'
+                                "
+                            />
+                        </div>
+                        <div class="screenshot-frame">
+                            <img
+                                src="assets/image7.jpg"
+                                alt="App Screen 7"
+                                onerror="
+                                    this.parentNode.innerHTML =
+                                        '<span>Screen 7</span>'
+                                "
+                            />
+                        </div>
+                        <div class="screenshot-frame">
+                            <img
+                                src="assets/image8.jpg"
+                                alt="App Screen 8"
+                                onerror="
+                                    this.parentNode.innerHTML =
+                                        '<span>Screen 8</span>'
+                                "
+                            />
+                        </div>
+
+                        <div class="screenshot-frame">
+                            <img
+                                src="assets/image1.jpg"
+                                alt="App Screen 1"
+                                onerror="
+                                    this.parentNode.innerHTML =
+                                        '<span>Screen 1</span>'
+                                "
+                            />
+                        </div>
+                        <div class="screenshot-frame">
+                            <img
+                                src="assets/image2.jpg"
+                                alt="App Screen 2"
+                                onerror="
+                                    this.parentNode.innerHTML =
+                                        '<span>Screen 2</span>'
+                                "
+                            />
+                        </div>
+                        <div class="screenshot-frame">
+                            <img
+                                src="assets/image3.jpg"
+                                alt="App Screen 3"
+                                onerror="
+                                    this.parentNode.innerHTML =
+                                        '<span>Screen 3</span>'
+                                "
+                            />
+                        </div>
+                        <div class="screenshot-frame">
+                            <img
+                                src="assets/image4.jpg"
+                                alt="App Screen 4"
+                                onerror="
+                                    this.parentNode.innerHTML =
+                                        '<span>Screen 4</span>'
+                                "
+                            />
+                        </div>
+                        <div class="screenshot-frame">
+                            <img
+                                src="assets/image5.jpg"
+                                alt="App Screen 5"
+                                onerror="
+                                    this.parentNode.innerHTML =
+                                        '<span>Screen 5</span>'
+                                "
+                            />
+                        </div>
+                        <div class="screenshot-frame">
+                            <img
+                                src="assets/image6.jpg"
+                                alt="App Screen 6"
+                                onerror="
+                                    this.parentNode.innerHTML =
+                                        '<span>Screen 6</span>'
+                                "
+                            />
+                        </div>
+                        <div class="screenshot-frame">
+                            <img
+                                src="assets/image7.jpg"
+                                alt="App Screen 7"
+                                onerror="
+                                    this.parentNode.innerHTML =
+                                        '<span>Screen 7</span>'
+                                "
+                            />
+                        </div>
+                        <div class="screenshot-frame">
+                            <img
+                                src="assets/image8.jpg"
+                                alt="App Screen 8"
+                                onerror="
+                                    this.parentNode.innerHTML =
+                                        '<span>Screen 8</span>'
+                                "
+                            />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="download" class="download-section motion-bg-trigger">
+            <div class="section-container">
+                <div class="download-title reveal">
+                    <h2>Get the App</h2>
+                    <p>
+                        Both packages provide the exact same core features and
+                        app logic. Pick the rendering style that fits your
+                        device configuration.
+                    </p>
+                </div>
+
+                <div class="download-grid">
+                    <div class="variant-card reveal kinetic-rise">
+                        <div class="variant-info">
+                            <span class="variant-badge high dynamic-glow"
+                                >Recommended</span
+                            >
+                            <h3>Heavy Animations</h3>
+                            <p class="specs-tag">
+                                APK Variant • For high refresh rate screens
+                            </p>
+                            <p class="variant-detail">
+                                Includes complex transitional effects, dynamic
+                                background blurs, interactive canvas scaling,
+                                and fully physics-backed interface movements.
+                            </p>
+                        </div>
+                        <a
+                            href="downloads/muvio-heavy-animations.apk"
+                            class="btn btn-primary download-click bounce-target"
+                            data-variant="heavy_animations"
+                        >
+                            Download Heavy APK
+                        </a>
+                    </div>
+
+                    <div class="variant-card reveal delay-1 kinetic-rise">
+                        <div class="variant-info">
+                            <span class="variant-badge low">Battery Saver</span>
+                            <h3>Light Animations</h3>
+                            <p class="specs-tag">
+                                APK Variant • For Slow devices
+                            </p>
+                            <p class="variant-detail">
+                                Replaces custom canvas calculations with
+                                straightforward, linear transitions. Strips down
+                                physics engines to keep system battery overhead
+                                minimal.
+                            </p>
+                        </div>
+                        <a
+                            href="downloads/muvio-light-animations.apk"
+                            class="btn btn-secondary download-click border-pulse-target"
+                            data-variant="light_animations"
+                        >
+                            Download Light APK
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="app-footer">
+            <div class="footer-container">
+                <div class="footer-main-grid">
+                    <div class="footer-about reveal">
+                        <h3>MUVIO</h3>
+                        <p>
+                            An ad-free movie discovery and watchlist app focused
+                            on simplicity, privacy, and a distraction-free
+                            viewing experience.
+                        </p>
+                    </div>
+                    <div class="footer-links reveal delay-1">
+                        <div class="link-column">
+                            <h4>Project Space</h4>
+                            <a
+                                href="https://codeberg.org/xcvaz/Muvio.git"
+                                target="_blank"
+                                rel="noopener"
+                                class="footer-item element-slide-hover"
+                                >Source Code <span class="arrow-ico">↗</span></a
+                            >
+                        </div>
+                        <div class="link-column">
+                            <h4>Community</h4>
+                            <a
+                                href="https://mastodon.social/@echo_xc"
+                                target="_blank"
+                                rel="me noopener"
+                                class="footer-item element-slide-hover"
+                                >Mastodon Profile
+                                <span class="arrow-ico">↗</span></a
+                            >
+                        </div>
+                        <div class="link-column">
+                            <h4>Support Development</h4>
+                            <a
+                                href="https://buymeacoffee.com/jesald"
+                                target="_blank"
+                                rel="noopener"
+                                class="footer-item support-highlight element-slide-hover"
+                                >Buy Me a Coffee
+                                <span class="arrow-ico">↗</span></a
+                            >
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-meta">
+                    <p class="copyright-notice">
+                        &copy; 2026 Muvio. Free and Open Source Software.
+                    </p>
+                    <p class="dev-notice">
+                        iOS Development is currently underway
+                    </p>
+                </div>
+            </div>
+        </footer>
+
+        <script src="js/main.js"></script>
+    </body>
 </html>
