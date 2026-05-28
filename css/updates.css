@@ -1,4 +1,3 @@
-/* --- Core Reset & Ultra-Dark Variable Matrix --- */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -7,10 +6,10 @@
 
 :root {
     --bg-pure: #000000;
-    --text-primary: #FFFFFF;
+    --text-primary: #ffffff;
     --text-secondary: rgba(255, 255, 255, 0.6);
     --text-muted: rgba(255, 255, 255, 0.35);
-    
+
     /* Premium Glass System */
     --glass-bg: rgba(255, 255, 255, 0.03);
     --glass-border: rgba(255, 255, 255, 0.08);
@@ -21,7 +20,9 @@
 body {
     background-color: var(--bg-pure);
     color: var(--text-primary);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family:
+        -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+        sans-serif;
     -webkit-font-smoothing: antialiased;
     line-height: 1.5;
     overflow-x: hidden;
@@ -29,7 +30,6 @@ body {
     min-height: 100vh;
 }
 
-/* Subtle Dynamic Ambient Background Layer */
 .ambient-glow {
     position: fixed;
     top: -10%;
@@ -37,12 +37,15 @@ body {
     transform: translateX(-50%);
     width: 80vw;
     height: 50vh;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0) 70%);
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.05) 0%,
+        rgba(0, 0, 0, 0) 70%
+    );
     pointer-events: none;
     z-index: 0;
 }
 
-/* --- Layout Container --- */
 .container {
     max-width: 680px;
     margin: 0 auto;
@@ -51,7 +54,6 @@ body {
     z-index: 1;
 }
 
-/* --- Navigation & Header --- */
 .back-link {
     color: var(--text-secondary);
     text-decoration: none;
@@ -85,11 +87,14 @@ body {
 .divider {
     border: 0;
     height: 1px;
-    background: linear-gradient(90deg, var(--glass-border) 0%, transparent 100%);
+    background: linear-gradient(
+        90deg,
+        var(--glass-border) 0%,
+        transparent 100%
+    );
     margin: 40px 0;
 }
 
-/* --- Premium Glassmorphism Card System --- */
 .updates-stream {
     margin-bottom: 60px;
 }
@@ -102,14 +107,15 @@ body {
     backdrop-filter: blur(var(--blur-strength));
     -webkit-backdrop-filter: blur(var(--blur-strength));
     box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
-    transition: border-color 0.3s ease, transform 0.3s ease;
+    transition:
+        border-color 0.3s ease,
+        transform 0.3s ease;
 }
 
 .update-card:hover {
     border-color: var(--glass-border-hover);
 }
 
-/* --- Update Typography & Content Elements --- */
 .update-meta {
     display: flex;
     align-items: center;
@@ -171,7 +177,6 @@ body {
     line-height: 1.5;
 }
 
-/* Monospaced white bullet accent */
 .features-list li::before {
     content: "—";
     position: absolute;
@@ -184,7 +189,6 @@ body {
     font-weight: 600;
 }
 
-/* --- Stark High-Contrast Action Button --- */
 .action-container {
     display: flex;
 }
@@ -201,7 +205,9 @@ body {
     font-size: 14px;
     font-weight: 700;
     letter-spacing: -0.2px;
-    transition: background-color 0.2s ease, opacity 0.2s ease;
+    transition:
+        background-color 0.2s ease,
+        opacity 0.2s ease;
 }
 
 .btn-primary:hover {
@@ -213,7 +219,6 @@ body {
     height: 14px;
 }
 
-/* --- Footer --- */
 .footer {
     text-align: center;
 }
